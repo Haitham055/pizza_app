@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "498550988343",
+    "project_id": "haitham-pizza-delivery",
+    "storage_bucket": "haitham-pizza-delivery.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:498550988343:android:771a1652bd71087b2329b2",
+        "android_client_info": {
+          "package_name": "com.haitham.pizza_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuqWVRKCAf8WkWAKwy298PVioYouaksU8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
