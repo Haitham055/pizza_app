@@ -18,9 +18,7 @@ class HomeScreen extends StatelessWidget {
       drawer: Drawer(
         child: StreamBuilder<MyUser?>(
           stream: context.read<UserRepository>().user,
-          initialData: context
-              .read<UserRepository>()
-              .currentUser, // ✅ التعديل الوحيد
+          initialData: context.read<UserRepository>().currentUser,
           builder: (context, snapshot) {
             final myUser = snapshot.data;
 

@@ -3,7 +3,6 @@ import 'package:user_repository/src/models/models.dart';
 abstract class UserRepository {
   Stream<MyUser?> get user;
 
-  /// 🆕 أضف هذا
   MyUser? get currentUser;
 
   Future<MyUser> signUp(MyUser myUser, String password);

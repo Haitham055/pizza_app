@@ -17,6 +17,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.0.6"
+  appetizers_repository:
+    dependency: "direct main"
+    description:
+      path: "packages/appetizers_repository"
+      relative: true
+    source: path
+    version: "0.0.1"
   args:
     dependency: transitive
     description:
@@ -540,6 +547,13 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  soft_drinks_repository:
+    dependency: "direct main"
+    description:
+      path: "packages/soft_drinks_repository"
+      relative: true
+    source: path
+    version: "0.0.1"
   source_span:
     dependency: transitive
     description:
