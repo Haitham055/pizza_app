@@ -3,7 +3,6 @@ import 'package:appetizers_repository/src/entities/entities.dart';
 class Appetizers {
   String appetizersId;
   String picture;
-
   String name;
   String description;
   int price;

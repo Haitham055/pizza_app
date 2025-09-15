@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pizza_app/components/cart_items.dart';
-import 'package:pizza_app/components/macro.dart';
 import 'package:pizza_app/screens/home/views/cart.dart';
 import 'package:pizza_repository/pizza_repository.dart';
 
-class DetailsScreen extends StatelessWidget {
+class PizzaDetailsScreen extends StatelessWidget {
   final Pizza pizza;
-  const DetailsScreen({required this.pizza, super.key});
+  const PizzaDetailsScreen({required this.pizza, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +65,8 @@ class DetailsScreen extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.width - (40),
+              width: double.infinity,
+              height: MediaQuery.of(context).size.width - 40,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(30),
@@ -79,7 +77,10 @@ class DetailsScreen extends StatelessWidget {
                     blurRadius: 5,
                   ),
                 ],
-                image: const DecorationImage(image: AssetImage('assets/1.png')),
+                image: const DecorationImage(
+                  image: AssetImage('assets/1.png'),
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             const SizedBox(height: 30),
@@ -98,8 +99,8 @@ class DetailsScreen extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // اسم البيتزا والسعر
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -113,66 +114,47 @@ class DetailsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Text(
-                                'JOD ${pizza.price - (pizza.price * (pizza.discount) / 100)}',
+                                'JOD ${pizza.price - (pizza.price * pizza.discount / 100)}',
                                 style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
                                   color: Theme.of(context).colorScheme.primary,
                                 ),
                               ),
-                              Text(
-                                'JOD  ${pizza.price}.00',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.grey.shade500,
-                                  decoration: TextDecoration.lineThrough,
+                              if (pizza.discount > 0)
+                                Text(
+                                  'JOD ${pizza.price}',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.grey.shade500,
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
                                 ),
-                              ),
                             ],
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 12),
-                    // الماكروز
-                    Row(
-                      children: [
-                        MyMacroWidget(
-                          title: 'Calories',
-                          value: pizza.macros.calories,
-                          icons: FontAwesomeIcons.fire,
-                        ),
-                        const SizedBox(width: 10),
-                        MyMacroWidget(
-                          title: 'Protein',
-                          value: pizza.macros.proteins,
-                          icons: FontAwesomeIcons.dumbbell,
-                        ),
-                        const SizedBox(width: 10),
-                        MyMacroWidget(
-                          title: 'Fat',
-                          value: pizza.macros.fat,
-                          icons: FontAwesomeIcons.oilWell,
-                        ),
-                        const SizedBox(width: 10),
-                        MyMacroWidget(
-                          title: 'Carbs',
-                          value: pizza.macros.carbs,
-                          icons: FontAwesomeIcons.breadSlice,
-                        ),
-                      ],
+                    const SizedBox(height: 20),
+                    Text(
+                      pizza.description,
+                      textAlign: TextAlign.start,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      softWrap: true,
                     ),
                     const SizedBox(height: 40),
-                    // زر اختيار الكمية
                     SizedBox(
-                      width: MediaQuery.of(context).size.width,
+                      width: double.infinity,
                       height: 50,
                       child: TextButton(
                         onPressed: () {
@@ -192,33 +174,37 @@ class DetailsScreen extends StatelessWidget {
                                           height: 50,
                                         ),
                                         const SizedBox(width: 10),
-                                        Row(
-                                          children: [
-                                            IconButton(
-                                              icon: const Icon(Icons.remove),
-                                              onPressed: () {
-                                                if (qty > 1) {
-                                                  setState(() {
-                                                    qty--;
-                                                  });
-                                                }
-                                              },
-                                            ),
-                                            Text(
-                                              '$qty',
-                                              style: const TextStyle(
-                                                fontSize: 18,
+                                        Expanded(
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              IconButton(
+                                                icon: const Icon(Icons.remove),
+                                                onPressed: () {
+                                                  if (qty > 1) {
+                                                    setState(() {
+                                                      qty--;
+                                                    });
+                                                  }
+                                                },
                                               ),
-                                            ),
-                                            IconButton(
-                                              icon: const Icon(Icons.add),
-                                              onPressed: () {
-                                                setState(() {
-                                                  qty++;
-                                                });
-                                              },
-                                            ),
-                                          ],
+                                              Text(
+                                                '$qty',
+                                                style: const TextStyle(
+                                                  fontSize: 18,
+                                                ),
+                                              ),
+                                              IconButton(
+                                                icon: const Icon(Icons.add),
+                                                onPressed: () {
+                                                  setState(() {
+                                                    qty++;
+                                                  });
+                                                },
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -237,22 +223,19 @@ class DetailsScreen extends StatelessWidget {
                                                   price: pizza.price.toDouble(),
                                                 ),
                                               );
-
+                                          existingItem.quantity = qty;
                                           if (!cartItemsNotifier.value.contains(
                                             existingItem,
                                           )) {
-                                            existingItem.quantity = qty;
                                             cartItemsNotifier.value = [
                                               ...cartItemsNotifier.value,
                                               existingItem,
                                             ];
                                           } else {
-                                            existingItem.quantity = qty;
                                             cartItemsNotifier.value = [
                                               ...cartItemsNotifier.value,
                                             ];
                                           }
-
                                           Navigator.pop(context);
                                           ScaffoldMessenger.of(
                                             context,
