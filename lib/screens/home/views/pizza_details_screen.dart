@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:pizza_app/components/cart_items.dart';
+import 'package:pizza_app/components/macro.dart';
 import 'package:pizza_app/screens/home/views/cart.dart';
 import 'package:pizza_repository/pizza_repository.dart';
 
@@ -138,6 +140,34 @@ class PizzaDetailsScreen extends StatelessWidget {
                                 ),
                             ],
                           ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        MyMacroWidget(
+                          title: 'Calories',
+                          value: pizza.macros.calories,
+                          icons: FontAwesomeIcons.fire,
+                        ),
+                        const SizedBox(width: 10),
+                        MyMacroWidget(
+                          title: 'Protein',
+                          value: pizza.macros.proteins,
+                          icons: FontAwesomeIcons.dumbbell,
+                        ),
+                        const SizedBox(width: 10),
+                        MyMacroWidget(
+                          title: 'Fat',
+                          value: pizza.macros.fat,
+                          icons: FontAwesomeIcons.oilWell,
+                        ),
+                        const SizedBox(width: 10),
+                        MyMacroWidget(
+                          title: 'Carbs',
+                          value: pizza.macros.carbs,
+                          icons: FontAwesomeIcons.breadSlice,
                         ),
                       ],
                     ),
